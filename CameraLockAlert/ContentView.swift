@@ -10,14 +10,9 @@ struct ContentView: View {
                 Section("현재 상태") {
                     if let r = m.lastResult {
                         Text(r.usable ? "📷 카메라 사용 가능 (잠금 꺼짐)" : "🔒 카메라 잠금 상태").font(.headline)
-                        row("UIImagePickerController .camera", r.pickerAvailable ? "가능" : "불가")
-                        row("AVCaptureDevice.default(.video)", r.defaultDevice ? "있음" : "없음")
-                        row("DiscoverySession 장치 수", "\(r.discoveryCount)")
-                        row("카메라 권한 상태", r.authStatus)
                     } else { Text("아직 확인 기록이 없어요") }
                     Button("지금 확인") { m.manualCheck() }
                     Button("경보 테스트") { alert.start() }
-                    Toggle("경보 중 화면 흑백", isOn: $grayscale)
                     if alert.rearmPending { Text("⏰ 카메라가 아직 풀려 있어 \(Int(CameraAlert.rearmInterval))초 뒤 다시 울려요").font(.footnote).foregroundStyle(.orange) }
                 }
                 PlacesSection()
