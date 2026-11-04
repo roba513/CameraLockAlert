@@ -11,19 +11,13 @@ struct ContentView: View {
                     if let r = m.lastResult {
                         Text(r.usable ? "📷 카메라 사용 가능 (잠금 꺼짐)" : "🔒 카메라 잠금 상태").font(.headline)
                     } else { Text("아직 확인 기록이 없어요") }
+                    row("구역", m.zone + (m.continuousOn ? " · 30초 연속 확인 중" : ""))
+                    if !m.message.isEmpty { Text(m.message).font(.footnote).foregroundStyle(.secondary) }
                     Button("지금 확인") { m.manualCheck() }
                     Button("경보 테스트") { alert.start() }
                     if alert.rearmPending { Text("⏰ 카메라가 아직 풀려 있어 \(Int(CameraAlert.rearmInterval))초 뒤 다시 울려요").font(.footnote).foregroundStyle(.orange) }
                 }
                 PlacesSection()
-                Section("위치") {
-                    row("구역", m.zone + (m.continuousOn ? " · 30초 연속 확인 중" : ""))
-                    if let n = m.currentPlaceName { row("현재", "\(n) 안") }
-                    row("위치 권한", m.authText)
-                    Button("현재 위치를 새 장소로 추가") { m.setPlaceToCurrentLocation() }
-                    Button("위치 권한 요청") { m.requestAuth() }
-                    if !m.message.isEmpty { Text(m.message).font(.footnote).foregroundStyle(.secondary) }
-                }
                 Section("최근 기록") {
                     ForEach(m.log) { r in
                         VStack(alignment: .leading) {
