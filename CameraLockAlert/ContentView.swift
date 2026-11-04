@@ -1,9 +1,13 @@
 import SwiftUI
+import UIKit
+
+let logCopyCharLimit = 10_000
 
 struct ContentView: View {
     @EnvironmentObject var m: LocationMonitor
     @EnvironmentObject var alert: CameraAlert
     @AppStorage("grayscaleDuringAlarm") private var grayscale = true
+    @State private var showLogs = false
     var body: some View {
         NavigationStack {
             List {
@@ -18,13 +22,8 @@ struct ContentView: View {
                     if alert.rearmPending { Text("⏰ 카메라가 아직 풀려 있어 \(Int(CameraAlert.rearmInterval))초 뒤 다시 울려요").font(.footnote).foregroundStyle(.orange) }
                 }
                 PlacesSection()
-                Section("최근 기록") {
-                    ForEach(m.log) { r in
-                        VStack(alignment: .leading) {
-                            Text("\(r.date.formatted(date: .abbreviated, time: .shortened)) · \(r.trigger)").font(.subheadline)
-                            Text(r.summary).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
+                Section {
+                    Button("최근 기록 확인하기") { showLogs = true }
                 }
             }
             .navigationTitle("카메라 알림")
@@ -33,6 +32,7 @@ struct ContentView: View {
             if alert.isActive { SirenOverlay { alert.dismiss() } }
         }
         .grayscale(grayscale && alert.warning ? 1 : 0)
+        .sheet(isPresented: $showLogs) { RecentLogsSheet().environmentObject(m) }
     }
     func row(_ k: String, _ v: String) -> some View {
         HStack { Text(k).font(.footnote); Spacer(); Text(v).font(.footnote).foregroundStyle(.secondary) }
@@ -74,5 +74,53 @@ struct SirenOverlay: View {
         .onAppear {
             withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { pulse = true }
         }
+    }
+}
+
+struct RecentLogsSheet: View {
+    @EnvironmentObject var m: LocationMonitor
+    @Environment(\.dismiss) private var dismiss
+    @State private var copiedText: String?
+    var body: some View {
+        NavigationStack {
+            List {
+                if m.log.isEmpty { Text("아직 기록이 없어요").foregroundStyle(.secondary) }
+                ForEach(m.log) { r in
+                    VStack(alignment: .leading) {
+                        Text("\(r.date.formatted(date: .abbreviated, time: .shortened)) · \(r.trigger)").font(.subheadline)
+                        Text(r.summary).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .navigationTitle("최근 기록")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("닫기") { dismiss() } }
+                ToolbarItem(placement: .primaryAction) { Button("복사하기") { copy() } }
+            }
+            .overlay(alignment: .bottom) {
+                if let t = copiedText {
+                    Text(t).font(.footnote.bold()).padding(.horizontal, 14).padding(.vertical, 8)
+                        .background(.thinMaterial, in: Capsule()).padding(.bottom, 24)
+                        .transition(.opacity)
+                }
+            }
+        }
+    }
+    private func copy() {
+        var out = ""
+        var count = 0
+        for r in m.log { // 이미 최신순
+            let ts = r.date.formatted(date: .numeric, time: .standard)
+            var line = "\(ts) · \(r.trigger)"
+            if r.summary != r.trigger { line += " · \(r.summary)" }
+            let add = (out.isEmpty ? "" : "\n") + line
+            if out.count + add.count > logCopyCharLimit { break }
+            out += add
+            count += 1
+        }
+        UIPasteboard.general.string = out
+        withAnimation { copiedText = "복사됨 (\(count)개 항목)" }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) { withAnimation { copiedText = nil } }
     }
 }
