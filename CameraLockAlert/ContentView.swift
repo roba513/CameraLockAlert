@@ -88,7 +88,7 @@ struct RecentLogsSheet: View {
                 ForEach(m.log) { r in
                     VStack(alignment: .leading) {
                         Text("\(r.date.formatted(date: .abbreviated, time: .shortened)) · \(r.trigger)").font(.subheadline)
-                        Text(r.summary).font(.caption).foregroundStyle(.secondary)
+                        if !r.summaryDuplicatesTrigger { Text(r.summary).font(.caption).foregroundStyle(.secondary) }
                     }
                 }
             }
@@ -113,7 +113,7 @@ struct RecentLogsSheet: View {
         for r in m.log { // 이미 최신순
             let ts = r.date.formatted(date: .numeric, time: .standard)
             var line = "\(ts) · \(r.trigger)"
-            if r.summary != r.trigger { line += " · \(r.summary)" }
+            if !r.summaryDuplicatesTrigger { line += " · \(r.summary)" }
             let add = (out.isEmpty ? "" : "\n") + line
             if out.count + add.count > logCopyCharLimit { break }
             out += add
@@ -122,5 +122,13 @@ struct RecentLogsSheet: View {
         UIPasteboard.general.string = out
         withAnimation { copiedText = "복사됨 (\(count)개 항목)" }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) { withAnimation { copiedText = nil } }
+    }
+}
+
+extension CameraCheckResult {
+    /// 📣 기록은 trigger가 "📣 " + summary 라서 같은 문장이 두 번 나오지 않게 비교
+    var summaryDuplicatesTrigger: Bool {
+        let t = trigger.hasPrefix("📣 ") ? String(trigger.dropFirst(2)) : trigger
+        return summary == trigger || summary == t
     }
 }
