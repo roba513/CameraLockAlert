@@ -11,7 +11,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("현재 상태") {
+                Section {
                     StatusCard().environmentObject(m).environmentObject(alert)
                         .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                 }
@@ -29,7 +29,7 @@ struct ContentView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .navigationTitle("카메라 알림")
+            .toolbar(.hidden, for: .navigationBar)
         }
         .overlay {
             if alert.isActive { SirenOverlay { alert.dismiss() } }
