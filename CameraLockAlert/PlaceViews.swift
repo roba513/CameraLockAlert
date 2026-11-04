@@ -8,27 +8,42 @@ struct PlacesSection: View {
         Section {
             ForEach(m.places) { p in
                 Button { editing = p } label: {
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(p.name).font(.headline).foregroundStyle(.primary)
+                    HStack(spacing: 12) {
+                        ZStack(alignment: .bottomTrailing) {
+                            Image(systemName: "mappin.circle.fill")
+                                .font(.system(size: 28)).foregroundStyle(.white, Color.accentColor.opacity(0.85))
+                            if m.currentPlaceName == p.name {
+                                Circle().fill(.green).frame(width: 10, height: 10)
+                                    .overlay(Circle().stroke(Color(.secondarySystemGroupedBackground), lineWidth: 2))
+                            }
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(p.name).font(.headline).foregroundStyle(.white)
                             Text(String(format: "%.5f, %.5f · 반경 %dm · 근처 +%dm", p.latitude, p.longitude, Int(p.radius), Int(p.near)))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         if m.currentPlaceName == p.name { Text("안").font(.caption.bold()).foregroundStyle(.green) }
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                        Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
                     }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                     Button(role: .destructive) { m.delete(id: p.id) } label: { Label("삭제", systemImage: "trash") }
                 }
             }
             .onDelete { m.delete(at: $0) }
             if m.places.count < LocationMonitor.maxPlaces {
-                Button("＋ 장소 추가 (지도에서 선택)") {
+                Button {
                     let c = m.currentCoordinate() ?? m.places.first?.coordinate
                         ?? .init(latitude: LocationMonitor.defaultLat, longitude: LocationMonitor.defaultLon)
                     editing = Place(name: "장소 \(m.places.count + 1)", latitude: c.latitude, longitude: c.longitude, radius: 200)
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "plus.circle.fill").font(.system(size: 22)).foregroundStyle(Color.accentColor)
+                        Text("장소 추가 (지도에서 선택)").foregroundStyle(.white)
+                    }
                 }
             }
         } header: { Text("감시 장소 (\(m.places.count)/\(LocationMonitor.maxPlaces))") }

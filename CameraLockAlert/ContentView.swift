@@ -17,7 +17,16 @@ struct ContentView: View {
                 }
                 PlacesSection()
                 Section {
-                    Button("최근 기록 확인하기") { showLogs = true }
+                    Button { showLogs = true } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "clock.arrow.circlepath").foregroundStyle(Color.accentColor)
+                            Text("최근 기록 확인하기").foregroundStyle(.white)
+                            Spacer()
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .navigationTitle("카메라 알림")
@@ -92,7 +101,7 @@ struct StatusCard: View {
                 }
                 .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
                 Button { alert.start() } label: {
-                    Text("경보 테스트").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                    Text("경보 테스트").font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity).padding(.vertical, 12)
                 }
                 .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14))
             }

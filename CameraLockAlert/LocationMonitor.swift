@@ -92,11 +92,11 @@ final class LocationMonitor: NSObject, ObservableObject, CLLocationManagerDelega
         if let i = places.firstIndex(where: { $0.id == p.id }) { places[i] = p }
         else { guard places.count < Self.maxPlaces else { message = "장소는 최대 \(Self.maxPlaces)개까지예요"; return }; places.append(p) }
         savePlaces(); startMonitoring()
-        message = "‘\(p.name)’ 저장됨"
+        message = "‘\(p.name)’ 저장됨"; refreshNearestPlace()
     }
     func delete(at offsets: IndexSet) {
         places.remove(atOffsets: offsets)
-        savePlaces(); startMonitoring()
+        savePlaces(); startMonitoring(); refreshNearestPlace()
         if places.isEmpty {
             currentPlaceName = nil
             Task { @MainActor in CameraAlert.shared.stop() }
@@ -104,7 +104,7 @@ final class LocationMonitor: NSObject, ObservableObject, CLLocationManagerDelega
     }
     func delete(id: String) {
         places.removeAll { $0.id == id }
-        savePlaces(); startMonitoring()
+        savePlaces(); startMonitoring(); refreshNearestPlace()
         if places.isEmpty {
             currentPlaceName = nil
             Task { @MainActor in CameraAlert.shared.stop() }
@@ -478,4 +478,12 @@ final class LocationMonitor: NSObject, ObservableObject, CLLocationManagerDelega
 
     /// 지도 편집 화면에서 현재 위치 좌표만 받아오기
     func currentCoordinate() -> CLLocationCoordinate2D? { manager.location?.coordinate }
+    /// 장소가 바뀌면 상태 카드의 거리 태그를 다시 계산 (지운 장소 이름이 남지 않게)
+    func refreshNearestPlace() {
+        guard let loc = manager.location else { nearestPlace = nil; return }
+        nearestPlace = places
+            .map { ($0.name, loc.distance(from: CLLocation(latitude: $0.latitude, longitude: $0.longitude))) }
+            .min { $0.1 < $1.1 }
+            .map { (name: $0.0, meters: $0.1) }
+    }
 }
