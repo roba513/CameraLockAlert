@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-let logCopyCharLimit = 10_000
+let logCopyCharLimit = 2_000
 
 struct ContentView: View {
     @EnvironmentObject var m: LocationMonitor
