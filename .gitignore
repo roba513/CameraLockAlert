@@ -1,0 +1,8 @@
+build/
+.bkit/
+xcuserdata/
+DerivedData/
+.DS_Store
+*.xcarchive
+*.ipa
+*.p8

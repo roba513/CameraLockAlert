@@ -1,0 +1,486 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11F14C704FD4E7621768F098 /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24B721C8F7DFB4D85A579D4 /* WatchContentView.swift */; };
+		3F204E6F6087CA0D9A43E0C3 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EC5553688B6591BA1B1BEB /* App.swift */; };
+		456A9E7CF8B828B86BB96CBA /* LocationMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F68FB1CA0832BB35F239E40 /* LocationMonitor.swift */; };
+		48151AE74C1C29413CFE383E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A93B936381E9BFB77FF09E70 /* Assets.xcassets */; };
+		5AAC148ED6FF77DD5D18C138 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F78A981D0D8A82394F7089A0 /* ContentView.swift */; };
+		694611424FB0F5DBC799CA22 /* CameraAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 206CCF53764D151A7F800531 /* CameraAlert.swift */; };
+		6CA198499195AA1DF04833BC /* WatchSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80FFF112834DA67EEF701907 /* WatchSession.swift */; };
+		6FC9E81903E84A8C818DF75C /* CameraLockAlertWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 8BAD2C8E46F3F9F1DC6A91C3 /* CameraLockAlertWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		845E1751DB5AC3A6EFC81234 /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B59759637DFB5AAB3C21D442 /* WatchApp.swift */; };
+		882D0A8529B51CDB5CA10142 /* PlaceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC93B9CCC8BC7065A574660 /* PlaceViews.swift */; };
+		BC34230F77D3F34863A5EFFB /* CameraChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC5CF00B78D83823DAA1861 /* CameraChecker.swift */; };
+		EBD314B01E95C41C8D32285E /* PhoneSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CA281F5011DA4284DF8361 /* PhoneSession.swift */; };
+		F01353525A582B6C379E11FA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 794498BC4CC4E393D58D5BCF /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A9DC5B7CEAE7CA43C2CC731F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8B8BA95DAD352A2D0B052391 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9DC363010016031F614CB9F4;
+			remoteInfo = CameraLockAlertWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8EB1F5DFA18CE611F4C5F419 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				6FC9E81903E84A8C818DF75C /* CameraLockAlertWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1F68FB1CA0832BB35F239E40 /* LocationMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationMonitor.swift; sourceTree = "<group>"; };
+		206CCF53764D151A7F800531 /* CameraAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraAlert.swift; sourceTree = "<group>"; };
+		2BC93B9CCC8BC7065A574660 /* PlaceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceViews.swift; sourceTree = "<group>"; };
+		5D4172EBFC97B9F2626406C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		794498BC4CC4E393D58D5BCF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		80FFF112834DA67EEF701907 /* WatchSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSession.swift; sourceTree = "<group>"; };
+		84CA281F5011DA4284DF8361 /* PhoneSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSession.swift; sourceTree = "<group>"; };
+		8BAD2C8E46F3F9F1DC6A91C3 /* CameraLockAlertWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CameraLockAlertWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A93B936381E9BFB77FF09E70 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ADC5CF00B78D83823DAA1861 /* CameraChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraChecker.swift; sourceTree = "<group>"; };
+		B59759637DFB5AAB3C21D442 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		D24B721C8F7DFB4D85A579D4 /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
+		D85096F71AECB35EE3704C02 /* CameraLockAlert.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CameraLockAlert.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB7AF97CBBAAF04F9C830358 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F61FE54F6C32202FCFAA7634 /* CameraLockAlert.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CameraLockAlert.entitlements; sourceTree = "<group>"; };
+		F78A981D0D8A82394F7089A0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F7EC5553688B6591BA1B1BEB /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		9041C68006421A59DC0DD675 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D85096F71AECB35EE3704C02 /* CameraLockAlert.app */,
+				8BAD2C8E46F3F9F1DC6A91C3 /* CameraLockAlertWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A7529C947C757BD420D43A26 /* CameraLockAlert */ = {
+			isa = PBXGroup;
+			children = (
+				F7EC5553688B6591BA1B1BEB /* App.swift */,
+				794498BC4CC4E393D58D5BCF /* Assets.xcassets */,
+				206CCF53764D151A7F800531 /* CameraAlert.swift */,
+				ADC5CF00B78D83823DAA1861 /* CameraChecker.swift */,
+				F61FE54F6C32202FCFAA7634 /* CameraLockAlert.entitlements */,
+				F78A981D0D8A82394F7089A0 /* ContentView.swift */,
+				5D4172EBFC97B9F2626406C6 /* Info.plist */,
+				1F68FB1CA0832BB35F239E40 /* LocationMonitor.swift */,
+				84CA281F5011DA4284DF8361 /* PhoneSession.swift */,
+				2BC93B9CCC8BC7065A574660 /* PlaceViews.swift */,
+			);
+			path = CameraLockAlert;
+			sourceTree = "<group>";
+		};
+		ADFFBC2662A71100364D409B = {
+			isa = PBXGroup;
+			children = (
+				A7529C947C757BD420D43A26 /* CameraLockAlert */,
+				DC8C62C18F09AC7C9B196B7E /* CameraLockAlertWatch */,
+				9041C68006421A59DC0DD675 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DC8C62C18F09AC7C9B196B7E /* CameraLockAlertWatch */ = {
+			isa = PBXGroup;
+			children = (
+				A93B936381E9BFB77FF09E70 /* Assets.xcassets */,
+				DB7AF97CBBAAF04F9C830358 /* Info.plist */,
+				B59759637DFB5AAB3C21D442 /* WatchApp.swift */,
+				D24B721C8F7DFB4D85A579D4 /* WatchContentView.swift */,
+				80FFF112834DA67EEF701907 /* WatchSession.swift */,
+			);
+			path = CameraLockAlertWatch;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		37C77E5E4E0C4FEC7A012301 /* CameraLockAlert */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E45FC55D80030A58B3BEFCEB /* Build configuration list for PBXNativeTarget "CameraLockAlert" */;
+			buildPhases = (
+				C4D83A6AF390AD24DA685F90 /* Sources */,
+				B2AC291744BF1A8DE7E2466F /* Resources */,
+				8EB1F5DFA18CE611F4C5F419 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D646105C29470175CF6334C5 /* PBXTargetDependency */,
+			);
+			name = CameraLockAlert;
+			packageProductDependencies = (
+			);
+			productName = CameraLockAlert;
+			productReference = D85096F71AECB35EE3704C02 /* CameraLockAlert.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9DC363010016031F614CB9F4 /* CameraLockAlertWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E99A60797D3B33955394CFBA /* Build configuration list for PBXNativeTarget "CameraLockAlertWatch" */;
+			buildPhases = (
+				05DD7A3C3853DEF4E27DE17B /* Sources */,
+				092788DF28AF718B713D9D49 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CameraLockAlertWatch;
+			packageProductDependencies = (
+			);
+			productName = CameraLockAlertWatch;
+			productReference = 8BAD2C8E46F3F9F1DC6A91C3 /* CameraLockAlertWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8B8BA95DAD352A2D0B052391 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					37C77E5E4E0C4FEC7A012301 = {
+						DevelopmentTeam = W48U8ND2BZ;
+						ProvisioningStyle = Automatic;
+					};
+					9DC363010016031F614CB9F4 = {
+						DevelopmentTeam = W48U8ND2BZ;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7A61254BDE00C6EFF45150D1 /* Build configuration list for PBXProject "CameraLockAlert" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = ADFFBC2662A71100364D409B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9041C68006421A59DC0DD675 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				37C77E5E4E0C4FEC7A012301 /* CameraLockAlert */,
+				9DC363010016031F614CB9F4 /* CameraLockAlertWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		092788DF28AF718B713D9D49 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48151AE74C1C29413CFE383E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2AC291744BF1A8DE7E2466F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F01353525A582B6C379E11FA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		05DD7A3C3853DEF4E27DE17B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				845E1751DB5AC3A6EFC81234 /* WatchApp.swift in Sources */,
+				11F14C704FD4E7621768F098 /* WatchContentView.swift in Sources */,
+				6CA198499195AA1DF04833BC /* WatchSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C4D83A6AF390AD24DA685F90 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F204E6F6087CA0D9A43E0C3 /* App.swift in Sources */,
+				694611424FB0F5DBC799CA22 /* CameraAlert.swift in Sources */,
+				BC34230F77D3F34863A5EFFB /* CameraChecker.swift in Sources */,
+				5AAC148ED6FF77DD5D18C138 /* ContentView.swift in Sources */,
+				456A9E7CF8B828B86BB96CBA /* LocationMonitor.swift in Sources */,
+				EBD314B01E95C41C8D32285E /* PhoneSession.swift in Sources */,
+				882D0A8529B51CDB5CA10142 /* PlaceViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D646105C29470175CF6334C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9DC363010016031F614CB9F4 /* CameraLockAlertWatch */;
+			targetProxy = A9DC5B7CEAE7CA43C2CC731F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		14710BEC061DB0C98C8D0DE8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CameraLockAlertWatch/Info.plist;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mkim.CameraLockAlert.watchkitapp;
+				PRODUCT_NAME = CameraLockAlertWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		8D8B6ADC6E97EAA329AB6590 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = W48U8ND2BZ;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		A0F1B5793E7058582BA8E889 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = W48U8ND2BZ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		AA066E223A96C07B2299ACD6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CameraLockAlert/CameraLockAlert.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CameraLockAlert/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mkim.CameraLockAlert;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B8121D9DE02852FAAEC6C25E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = CameraLockAlert/CameraLockAlert.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CameraLockAlert/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mkim.CameraLockAlert;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BEFF87863AC227E79E1C3F35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CameraLockAlertWatch/Info.plist;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mkim.CameraLockAlert.watchkitapp;
+				PRODUCT_NAME = CameraLockAlertWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7A61254BDE00C6EFF45150D1 /* Build configuration list for PBXProject "CameraLockAlert" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0F1B5793E7058582BA8E889 /* Debug */,
+				8D8B6ADC6E97EAA329AB6590 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E45FC55D80030A58B3BEFCEB /* Build configuration list for PBXNativeTarget "CameraLockAlert" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA066E223A96C07B2299ACD6 /* Debug */,
+				B8121D9DE02852FAAEC6C25E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E99A60797D3B33955394CFBA /* Build configuration list for PBXNativeTarget "CameraLockAlertWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14710BEC061DB0C98C8D0DE8 /* Debug */,
+				BEFF87863AC227E79E1C3F35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8B8BA95DAD352A2D0B052391 /* Project object */;
+}
