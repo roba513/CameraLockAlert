@@ -46,6 +46,8 @@ final class LocationMonitor: NSObject, ObservableObject, CLLocationManagerDelega
     @Published var log: [CameraCheckResult] = []
     @Published var lastResult: CameraCheckResult?
     @Published var message = ""
+    /// 상태 카드용: 가장 가까운 장소와 거리(m)
+    @Published var nearestPlace: (name: String, meters: Double)? = nil
     /// 현재 안에 있는 장소 이름 (없으면 nil)
     @Published var currentPlaceName: String?
     /// 현재 구역: 밖/근처/안
@@ -387,6 +389,7 @@ final class LocationMonitor: NSObject, ObservableObject, CLLocationManagerDelega
                 let r = self.runCheck(trigger: inside.map { "수동 확인 (\($0.0.name))" } ?? "수동 확인", notify: true)
                 self.manualAtOffice = nil
                 self.currentPlaceName = inside?.0.name
+                self.nearestPlace = (inside ?? nearest).map { ($0.0.name, $0.1) }
                 if let i = inside {
                     self.message = "\(i.0.name)까지 \(Int(i.1))m · 회사 안 (\(i.0.name))" + (r.usable ? "" : " · 카메라 잠금 상태라 경보 없음")
                 } else if let n = nearest {

@@ -12,14 +12,8 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section("현재 상태") {
-                    if let r = m.lastResult {
-                        Text(r.usable ? "📷 카메라 사용 가능 (잠금 꺼짐)" : "🔒 카메라 잠금 상태").font(.headline)
-                    } else { Text("아직 확인 기록이 없어요") }
-                    row("구역", m.zone + (m.continuousOn ? " · 30초 연속 확인 중" : ""))
-                    if !m.message.isEmpty { Text(m.message).font(.footnote).foregroundStyle(.secondary) }
-                    Button("지금 확인") { m.manualCheck() }
-                    Button("경보 테스트") { alert.start() }
-                    if alert.rearmPending { Text("⏰ 카메라가 아직 풀려 있어 \(Int(CameraAlert.rearmInterval))초 뒤 다시 울려요").font(.footnote).foregroundStyle(.orange) }
+                    StatusCard().environmentObject(m).environmentObject(alert)
+                        .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
                 }
                 PlacesSection()
                 Section {
@@ -36,6 +30,78 @@ struct ContentView: View {
     }
     func row(_ k: String, _ v: String) -> some View {
         HStack { Text(k).font(.footnote); Spacer(); Text(v).font(.footnote).foregroundStyle(.secondary) }
+    }
+}
+
+struct StatusCard: View {
+    @EnvironmentObject var m: LocationMonitor
+    @EnvironmentObject var alert: CameraAlert
+    enum Tone { case danger, safe, idle }
+    var usable: Bool? { m.lastResult?.usable }
+    var tone: Tone {
+        guard m.zone == "안", let u = usable else { return .idle }
+        return u ? .danger : .safe
+    }
+    var tint: Color { switch tone { case .danger: .red; case .safe: .green; case .idle: .gray } }
+    var title: String {
+        guard let u = usable else { return "아직 확인 전" }
+        return u ? "카메라 잠금 꺼짐" : "카메라 잠금 켜짐"
+    }
+    var subtitle: String {
+        switch (m.zone, usable) {
+        case ("안", true): return "회사 안이에요 · 잠금을 켜 주세요"
+        case ("안", false): return "회사 안 · 안전해요"
+        case ("안", nil): return "회사 안 · 지금 확인을 눌러 주세요"
+        case ("근처", _): return "회사 근처 · 30초마다 확인 중"
+        default: return "회사 밖이라 경보 없음"
+        }
+    }
+    var zoneLabel: String { m.zone == "안" ? "회사 안" : m.zone == "근처" ? "회사 근처" : "회사 밖" }
+    func distance(_ d: Double) -> String { d >= 1000 ? String(format: "%.1fkm", d / 1000) : "\(Int(d))m" }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            VStack(spacing: 10) {
+                ZStack {
+                    Circle().fill(.white.opacity(0.12)).frame(width: 84, height: 84)
+                    Circle().stroke(.white.opacity(0.25), lineWidth: 1).frame(width: 84, height: 84)
+                    Image(systemName: usable == false ? "lock.fill" : usable == true ? "lock.open.fill" : "questionmark")
+                        .font(.system(size: 36, weight: .semibold)).foregroundStyle(.white)
+                }
+                Text(title).font(.title2.bold()).foregroundStyle(.white)
+                Text(subtitle).font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                HStack(spacing: 8) {
+                    pill(Label(zoneLabel, systemImage: "mappin.and.ellipse"))
+                    if let n = m.nearestPlace { pill(Text("\(n.name)까지 \(distance(n.meters))")) }
+                }
+                if alert.rearmPending {
+                    Text("⏰ \(Int(CameraAlert.rearmInterval))초 뒤 다시 울려요").font(.footnote.bold()).foregroundStyle(.white)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 24).padding(.horizontal, 16)
+            .background(
+                LinearGradient(colors: [tint.opacity(0.75), tint.opacity(0.35)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .animation(.easeInOut, value: tone)
+
+            HStack(spacing: 10) {
+                Button { m.manualCheck() } label: {
+                    Text("지금 확인").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                }
+                .buttonStyle(.borderedProminent).buttonBorderShape(.roundedRectangle(radius: 14))
+                Button { alert.start() } label: {
+                    Text("경보 테스트").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                }
+                .buttonStyle(.bordered).buttonBorderShape(.roundedRectangle(radius: 14))
+            }
+        }
+    }
+    func pill<V: View>(_ v: V) -> some View {
+        v.font(.footnote.weight(.medium)).foregroundStyle(.white)
+            .padding(.horizontal, 10).padding(.vertical, 6)
+            .background(.black.opacity(0.25), in: Capsule())
     }
 }
 
