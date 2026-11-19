@@ -46,7 +46,7 @@ struct CameraLockAlertApp: App {
                 }
         }
             .onChange(of: phase) { _, p in
-                if p == .active { LocationMonitor.shared.checkDelivered(); LocationMonitor.shared.backgroundRecheck("앱 열 때 재확인") }
+                if p == .active { LocationMonitor.shared.checkDelivered(); LocationMonitor.shared.manualCheck() }
                 if p == .background { AppDelegate.scheduleRefresh() }
             }
     }
